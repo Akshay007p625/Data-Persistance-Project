@@ -72,4 +72,15 @@ public class MainManagerMenu : MonoBehaviour
             bestUsername = data.bestUsername;
         }
     }
+
+    public void ResetHighScore()
+    {
+        string path = Application.persistentDataPath + "/savefile.json";
+        if (File.Exists(path))
+        {
+            File.Delete(path);
+        }
+        bestUsername = "";
+        bestScore = 0;
+    }
 }

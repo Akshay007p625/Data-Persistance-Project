@@ -22,21 +22,17 @@ public class MainManager : MonoBehaviour
     private bool m_GameOver = false;
     private string username;
 
-    // Start is called before the first frame update
     void Start()
     {
         if (MainManagerMenu.Instance != null)
         {
-        // Line 25: Now safe because we check for null
-        username = MainManagerMenu.Instance.Username;
-        DisplayBestUser();
+            username = MainManagerMenu.Instance.Username;
+            DisplayBestUser();
         }
         else
         {
-        // Handle the case where the Singleton is missing (e.g., if you start directly from Scene 1)
-        Debug.LogError("MainManagerMenu.Instance is NULL! Did you forget to start from the Menu scene?");
-        username = "Unknown"; // Fallback value
-        // We will skip DisplayBestUser() for now as it relies on Instance
+            Debug.LogError("MainManagerMenu.Instance is NULL! Did you forget to start from the Menu scene?");
+            username = "Unknown"; 
         }
 
         const float step = 0.6f;
@@ -107,7 +103,7 @@ public class MainManager : MonoBehaviour
     
     private void DisplayBestUser()
     {
-        if (MainManagerMenu.Instance != null) // Check added here too
+        if (MainManagerMenu.Instance != null) 
         {
             BestScoreText.text = "Best Score : " + MainManagerMenu.Instance.bestUsername + " : " + MainManagerMenu.Instance.bestScore;
         }

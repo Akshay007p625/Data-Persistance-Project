@@ -30,7 +30,7 @@ public class GameManager : MonoBehaviour
     public void StartNew()
     {
         SceneManager.LoadScene(1);
-        //MainManagerMenu.Instance.LoadNameAndScore();
+        
     }
 
     public void Quit()
@@ -41,12 +41,25 @@ public class GameManager : MonoBehaviour
         Application.Quit();
 #endif
     }
-    
+
     public void ReadStringInput()
     {
         if (usernameField.text != null)
         {
             MainManagerMenu.Instance.SetUsername(usernameField.text);
-        }     
+        }
+    }
+    
+    public void ResetHighScoreButton()
+    {
+        if(MainManagerMenu.Instance != null)
+        {
+            MainManagerMenu.Instance.ResetHighScore();
+
+            if(bestScoreText != null)
+            {
+                bestScoreText.text = "Best Score : None yet";
+            }
+        }
     }
 }
