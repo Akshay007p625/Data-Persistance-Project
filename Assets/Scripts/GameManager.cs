@@ -13,9 +13,19 @@ using UnityEditor;
 public class GameManager : MonoBehaviour
 {
     public TMP_InputField usernameField;
+    public TextMeshProUGUI bestScoreText;
 
-
-
+    private void Start()
+    {
+        if (MainManagerMenu.Instance != null)
+        {
+            bestScoreText.text = "Best Score : " + MainManagerMenu.Instance.bestUsername + " : " + MainManagerMenu.Instance.bestScore;
+        }
+        else
+        {
+            bestScoreText.text = "Best Score : None yet";
+        }
+    }
 
     public void StartNew()
     {
